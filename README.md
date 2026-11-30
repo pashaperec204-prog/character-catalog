@@ -50,3 +50,37 @@ catalog> exit
 ```powershell
 py -m unittest discover -s tests -v
 ```
+
+
+## Фіналізація проєкту: каталог + покрокова гра (практична 18)
+
+**Фінальний дизайн-документ:** [docs/final_design.md](docs/final_design.md). Докладний опис каталогу залишився в [docs/design.md](docs/design.md).
+
+Проєкт має дві підсистеми. Каталог підтримує оновлення переліку Genshin API, CLI `create`, JSON-сховище власних персонажів, кешування портретів і GUI-картки. Гра використовує персонажів каталогу для покрокового бою з історією ходів, чотирма діями та сейвами.
+
+**Запуск текстової гри:**
+
+```powershell
+py -m character_catalog.game_cli
+```
+
+Команди: `refresh`, `list`, `start amber lisa`, `attack`, `ability`, `heal`, `guard`, `status`, `history`, `save`, `load`, `exit`. Для користувацького персонажа ID має вигляд `user:code`.
+
+**Запуск вікна текстової гри:**
+
+```powershell
+py -m pip install -r requirements-gui.txt
+py -m character_catalog.game_gui
+```
+
+Якщо в каталозі ще немає віддалених персонажів, спершу виконайте `refresh` у CLI каталогу. Створені користувачем персонажі також доступні для гри. Сейв за замовчуванням: `~/.character_catalog/game_save.json`. Кнопки «Зберегти» та «Завантажити» в графічній грі дозволяють вибрати JSON-файл.
+
+**Тести й упаковка:**
+
+```powershell
+py -m unittest discover -s tests -v
+py -m pip wheel . -w dist
+```
+
+Для перевірки Qt у безголовому Linux-середовищі використовуйте `QT_QPA_PLATFORM=offscreen`. Колишні можливості каталогу збережені. На Python потрібна версія **3.10 або новіша**, PySide6 потрібна лише для GUI.
+
