@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "character-catalog-final"
+version = "1.0.0"
+description = "Character catalog and turn-based text game with CLI and PySide6 GUI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Educational project"}
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.7"]
+
+[project.scripts]
+character-catalog = "character_catalog.__main__:main"
+character-game = "character_catalog.game_cli:main"
+character-catalog-gui = "character_catalog.gui:main"
+character-game-gui = "character_catalog.game_gui:main"
+
+[tool.setuptools.packages.find]
+include = ["character_catalog*"]
